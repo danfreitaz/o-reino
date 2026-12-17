@@ -50,7 +50,7 @@ function miniBoard(host, S = 40) {
   return ctx.makeBoardView(host.querySelector('svg'), S);
 }
 const tile = (t, rot = 0, s = 70) => ctx.ART.tileIcon(t, rot, s);
-const pw = (p, s = 22) => ctx.SC.POW_ICON(p, s).replace('#f6ead0', ctx.ART.POWER_COLORS[p]);
+const pw = (p, s = 22) => ctx.SC.POW_ICON(p, s).replaceAll('#f6ead0', ctx.ART.POWER_COLORS[p]);
 const chip = (p, v) => `<span class="chip ${p}${v < 0 ? ' neg' : ''}">${v > 0 ? '+' : '−'}</span>`;
 
 const PAGES = {

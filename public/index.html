@@ -25,28 +25,26 @@
 
     <!-- ===== ENTRADA ===== -->
     <section id="s-title" class="screen" aria-label="Entrada">
-      <div class="t-banner">
-        <div class="rod"><span></span></div>
-        <div class="banner parch">
-          <div class="illum-title">
-            <svg class="cap-o" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <div class="t-left">
+        <header class="t-head">
+          <svg class="cap-o" viewBox="0 0 200 200" aria-hidden="true"></svg>
+          <div>
             <h1><span class="sr">O </span>Reino</h1>
+            <p class="tagline">Três poderes. Um só reino.</p>
           </div>
-          <p class="tagline">Três poderes. Um só reino.</p>
-          <div class="pw-trio" aria-hidden="true"></div>
-          <p class="lede">Erga quartéis, mercados e igrejas nas terras do rei. Cada vizinhança fortalece ou enfraquece um poder — e só o selo que você guarda em segredo diz por qual deles você luta.</p>
-        </div>
-      </div>
+        </header>
+        <p class="lede">Erga quartéis, mercados e igrejas nas terras do rei. Cada vizinhança fortalece ou enfraquece um poder, e só o selo que você guarda em segredo diz por qual deles você luta.</p>
+        <div class="pw-trio" aria-hidden="true"></div>
 
-      <div class="t-actions">
-        <label class="name-scroll">
-          <span class="lbl">Teu nome, viajante</span>
-          <input id="in-name" maxlength="18" autocomplete="nickname" spellcheck="false" placeholder="Escreva aqui…">
-          <span class="quill" aria-hidden="true"></span>
-        </label>
-        <div class="t-btns">
-          <button class="btn prime big" id="b-solo"><span class="b-ico ico-crown"></span>Governar sozinho</button>
-          <button class="btn big" id="b-create"><span class="b-ico ico-table"></span>Convocar conselho</button>
+        <div class="t-form parch">
+          <label class="name-scroll">
+            <span class="lbl">Teu nome, viajante</span>
+            <input id="in-name" maxlength="18" autocomplete="nickname" spellcheck="false" placeholder="Escreva aqui…">
+          </label>
+          <div class="t-btns">
+            <button class="btn prime big" id="b-solo"><span class="b-ico ico-crown"></span>Governar sozinho</button>
+            <button class="btn big" id="b-create"><span class="b-ico ico-table"></span>Convocar conselho</button>
+          </div>
           <div class="code-join">
             <span class="lbl">Entrar por código</span>
             <div class="code-boxes" id="code-boxes">
@@ -54,11 +52,11 @@
             </div>
             <button class="btn" id="b-join">Entrar</button>
           </div>
-          <button class="btn ghost" id="b-howto"><span class="b-ico ico-book"></span>Como se joga</button>
         </div>
+        <button class="link-btn" id="b-howto"><span class="b-ico ico-book"></span>Como se joga</button>
       </div>
 
-      <div class="t-map" aria-hidden="true"><div class="t-map-in" id="demo-map"></div><div class="t-map-cap">O reino se constrói sozinho enquanto você decide…</div></div>
+      <div class="t-map" aria-hidden="true"><div class="t-map-in" id="demo-map"></div><div class="t-map-cap">O reino se constrói sozinho enquanto você decide</div></div>
 
       <aside class="noticeboard" aria-label="Salões abertos">
         <div class="nb-head"><h2>Salões abertos</h2><span class="live"><i></i> ao vivo</span></div>

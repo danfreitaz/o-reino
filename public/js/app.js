@@ -408,7 +408,7 @@ function hoverCell(id) {
   const [x, y] = G.board.cellStage(id);
   const el = document.createElement('div'); el.className = 'badge';
   el.style.left = `${x}px`; el.style.top = `${y - 46}px`;
-  el.innerHTML = d.some((v) => v) ? d.map((v, i) => (v ? `<span class="d ${v > 0 ? 'pos' : 'neg'}">${SC.POW_ICON(E.POWERS[i], 22).replace('#f6ead0', ART.POWER_COLORS[E.POWERS[i]])}${v > 0 ? '+' : '−'}${Math.abs(v)}</span>` : '')).join('') : '<span class="zero">sem efeito agora</span>';
+  el.innerHTML = d.some((v) => v) ? d.map((v, i) => (v ? `<span class="d ${v > 0 ? 'pos' : 'neg'}">${SC.POW_ICON(E.POWERS[i], 22).replaceAll('#f6ead0', ART.POWER_COLORS[E.POWERS[i]])}${v > 0 ? '+' : '−'}${Math.abs(v)}</span>` : '')).join('') : '<span class="zero">sem efeito agora</span>';
   stage.appendChild(el);
 }
 
@@ -524,7 +524,7 @@ function paintInfo() {
     return `<li>${chip(E.POWERS[i], p.pts[i])} ${E.PIECES[other].name}</li>`;
   });
   const cx = Object.values(E.COMPLEXES).filter((c) => c.need.includes(t)).map((c) => `<li style="grid-column:1/-1">✦ <b>${c.name}</b>: ${c.need.map((n) => E.PIECES[n].name).join(' + ')} unidos dão +2</li>`);
-  el.innerHTML = `<h4>${P.power ? SC.POW_ICON(P.power, 26).replace('#f6ead0', ART.POWER_COLORS[P.power]) : ''}${P.name}</h4>
+  el.innerHTML = `<h4>${P.power ? SC.POW_ICON(P.power, 26).replaceAll('#f6ead0', ART.POWER_COLORS[P.power]) : ''}${P.name}</h4>
     <p class="flav">${FLAVOR[t] || ''}</p><ul>${rel.join('') || (E.isRoad(t) ? '<li style="grid-column:1/-1">Não pontua sozinha: liga as construções das pontas.</li>' : '')}${cx.join('')}</ul>`;
 }
 function paintSeal() {
@@ -700,7 +700,7 @@ function showResult() {
       <h4>${esc(p.name)}</h4><div class="pw" style="color:${ART.POWER_COLORS[p.power]}">${E.POWER_NAMES[p.power]}</div><div class="pts">${res.pts[i]}</div></div>`).join('')}</div>`;
     v.players.forEach((_, i) => setTimeout(() => AU.sfx('crack'), 1000 + i * 500 + 450));
   }
-  const tallyRow = `<div class="res-tally">${E.POWERS.map((p, i) => `<div class="power ${p}"><span class="disc">${SC.POW_ICON(p, 30)}</span><div class="nm">${E.POWER_NAMES[p]}</div><div class="val">${res.totals[i]}</div></div>`).join('')}</div>`;
+  const tallyRow = `<div class="res-tally">${E.POWERS.map((p, i) => `<div class="tal ${p}"><span class="disc">${SC.POW_ICON(p, 26)}</span><span class="nm">${E.POWER_NAMES[p]}</span><b class="val">${res.totals[i]}</b></div>`).join('')}</div>`;
   const btns = G.mode === 'solo'
     ? `<button class="btn prime big" id="r-again">Governar de novo</button><button class="btn" id="r-board">Ver o mapa</button><button class="btn ghost" id="r-home">Voltar à entrada</button>`
     : `<button class="btn prime big" id="r-again">Revanche no mesmo salão</button><button class="btn" id="r-board">Ver o mapa</button><button class="btn ghost" id="r-home">Deixar o salão</button>`;

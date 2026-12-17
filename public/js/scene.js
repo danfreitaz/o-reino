@@ -92,7 +92,7 @@ export function tableSVG(n = 3) {
     <g transform="rotate(-8)"><rect x="-120" y="-70" width="240" height="140" fill="#ecdcb0" stroke="${INK}" stroke-width="2"/>
       <rect x="-128" y="-78" width="20" height="156" rx="10" fill="#c9a465" stroke="${INK}" stroke-width="2"/>
       <rect x="108" y="-78" width="20" height="156" rx="10" fill="#c9a465" stroke="${INK}" stroke-width="2"/>
-      ${[[-60, -20, '#9c1f1b'], [-20, 10, '#4a7a2b'], [20, -18, '#2b5c9c'], [56, 16, '#9c1f1b']].map(([x, y, c]) => `<polygon points="${hex(18, x, y)}" fill="${c}" stroke="#d9ac48" stroke-width="2"/>`).join('')}
+      ${[[-60, -20, '#9b2c22'], [-20, 10, '#4f6b2a'], [20, -18, '#2c4f80'], [56, 16, '#9b2c22']].map(([x, y, c]) => `<polygon points="${hex(18, x, y)}" fill="${c}" stroke="#efe5cc" stroke-width="2"/>`).join('')}
       <path d="M-100 40 q20 -14 40 0 t40 0" fill="none" stroke="#5d8d99" stroke-width="2"/></g>
     ${candles}
     <text y="${n === 2 ? 200 : 205}" text-anchor="middle" font-family="IM Fell English SC" font-size="18" fill="rgba(255,230,180,.5)">${n === 2 ? 'duas cadeiras' : 'três cadeiras'}</text>
@@ -122,7 +122,7 @@ export function bagSVG(count) {
     <path d="M40 30 Q60 38 80 30" fill="none" stroke="#d9ac48" stroke-width="3"/>
     <path d="M80 30 q14 4 12 18" fill="none" stroke="#d9ac48" stroke-width="3"/><circle cx="92" cy="50" r="4" fill="#d9ac48" stroke="${INK}"/>
     <path d="M42 96 h36 M48 104 h24" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-    ${count ? `<polygon points="${hex(11, 54, 16)}" fill="#9c1f1b" stroke="#d9ac48" stroke-width="2"/><polygon points="${hex(11, 70, 12)}" fill="#2b5c9c" stroke="#d9ac48" stroke-width="2"/>` : ''}
+    ${count ? `<polygon points="${hex(11, 54, 16)}" fill="#9b2c22" stroke="#d9ac48" stroke-width="2"/><polygon points="${hex(11, 70, 12)}" fill="#2c4f80" stroke="#d9ac48" stroke-width="2"/>` : ''}
   </svg>`;
 }
 
@@ -148,23 +148,17 @@ export function candleSVG() {
 
 // Capitular iluminada "O" para o título
 export function illuminatedO() {
-  let vines = '';
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2, x = 100 + Math.cos(a) * 74, y = 100 + Math.sin(a) * 74;
-    vines += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${i % 2 ? '#2c5e9e' : '#a3231f'}" stroke="#7a5516" stroke-width="1.2"/>`;
-  }
+  let dots = '';
+  for (let y = 0; y < 6; y++) for (let x = 0; x < 6; x++) dots += `<circle cx="${36 + x * 25.6 + (y % 2) * 12.8}" cy="${36 + y * 25.6}" r="1.3" fill="#e3c98b" opacity=".35"/>`;
   return `
-    <defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#e2b955"/><stop offset=".7" stop-color="#9a6d1e"/><stop offset="1" stop-color="#e8c56a"/></linearGradient>
-    <pattern id="dia" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#2c4f86"/><rect width="7" height="7" fill="#24426f"/><circle cx="3.5" cy="3.5" r="1.3" fill="#e2b955"/></pattern></defs>
-    <rect x="8" y="8" width="184" height="184" rx="6" fill="url(#leaf)" stroke="#5a3d10" stroke-width="3"/>
-    <rect x="20" y="20" width="160" height="160" fill="url(#dia)" stroke="#5a3d10" stroke-width="2"/>
-    ${vines}
-    <path d="M100 30 C150 30 170 62 170 100 C170 138 150 170 100 170 C50 170 30 138 30 100 C30 62 50 30 100 30 Z M100 52 C72 52 62 76 62 100 C62 124 72 148 100 148 C128 148 138 124 138 100 C138 76 128 52 100 52 Z"
-      fill="#a3231f" fill-rule="evenodd" stroke="#2a1708" stroke-width="3"/>
-    <path d="M100 36 C146 36 164 66 164 100" fill="none" stroke="rgba(255,200,190,.5)" stroke-width="3"/>
-    <path d="M86 64 q-14 20 -8 46 M114 136 q14 -20 8 -46" fill="none" stroke="#e2b955" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="100" cy="100" r="10" fill="url(#leaf)" stroke="#5a3d10" stroke-width="2"/>
-    <path d="M100 82 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z" fill="#f6ead0" stroke="#5a3d10" stroke-width="1.4"/>`;
+    <defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".45" stop-color="#c9a45a"/><stop offset="1" stop-color="#8a6a35"/></linearGradient>
+      <radialGradient id="fieldO" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#9b2c22"/><stop offset="1" stop-color="#5a150f"/></radialGradient></defs>
+    <rect x="6" y="6" width="188" height="188" rx="3" fill="url(#leaf)"/>
+    <rect x="14" y="14" width="172" height="172" fill="url(#fieldO)"/>
+    <rect x="20" y="20" width="160" height="160" fill="none" stroke="#e3c98b" stroke-width="1" opacity=".55"/>
+    <g clip-path="inset(0)">${dots}</g>
+    <path d="M100 34 C146 34 166 64 166 100 C166 136 146 166 100 166 C54 166 34 136 34 100 C34 64 54 34 100 34 Z M100 50 C76 50 64 74 64 100 C64 126 76 150 100 150 C124 150 136 126 136 100 C136 74 124 50 100 50 Z" fill="url(#leaf)" fill-rule="evenodd"/>
+    <path d="M100 82 C104 92 108 96 118 100 C108 104 104 108 100 118 C96 108 92 104 82 100 C92 96 96 92 100 82 Z" fill="url(#leaf)"/>`;
 }
 
 // Ilustração do quadro vazio
