@@ -108,10 +108,24 @@ stage.addEventListener('click', (e) => { const b = e.target.closest('.btn, .pres
 stage.addEventListener('pointerenter', (e) => { if (e.target.matches?.('.btn.big, .hand-tile')) AU.sfx('hover'); }, true);
 
 // ---------- Identidade ----------
-const pid = localStorage.getItem('reino.pid') || (() => { const v = (crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now()).replace(/-/g, ''); localStorage.setItem('reino.pid', v); return v; })();
+// Cada aba é um jogador: o identificador vive na sessão da aba (sobrevive a recarregar, não é partilhado).
+// Uma aba duplicada herda a sessão; o canal entre abas detecta o repetido e a aba mais nova troca de identidade.
+const newPid = () => (crypto.randomUUID?.() || String(Math.random()).slice(2) + Date.now()).replace(/-/g, '');
+let pid = sessionStorage.getItem('reino.pid') || newPid();
+sessionStorage.setItem('reino.pid', pid);
+try {
+  const bc = new BroadcastChannel('reino-abas');
+  const born = Date.now() + Math.random();
+  bc.onmessage = (e) => {
+    const m = e.data || {};
+    if (m.t === 'quem' && m.pid === pid && m.born > born) bc.postMessage({ t: 'meu', to: m.born });
+    else if (m.t === 'meu' && m.to === born) { pid = newPid(); sessionStorage.setItem('reino.pid', pid); }
+  };
+  bc.postMessage({ t: 'quem', pid, born });
+} catch { /* navegador sem BroadcastChannel: segue com o da sessão */ }
 const nameIn = $('#in-name');
-nameIn.value = localStorage.getItem('reino.nome') || '';
-nameIn.addEventListener('input', () => { AU.sfx('quill'); localStorage.setItem('reino.nome', nameIn.value.trim()); });
+nameIn.value = sessionStorage.getItem('reino.nome') ?? localStorage.getItem('reino.nome') ?? '';
+nameIn.addEventListener('input', () => { AU.sfx('quill'); const v = nameIn.value.trim(); sessionStorage.setItem('reino.nome', v); localStorage.setItem('reino.nome', v); });
 function myName() {
   const n = nameIn.value.replace(/[<>]/g, '').trim().slice(0, 18);
   if (!n) { const s = $('.name-scroll'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); nameIn.focus(); toast('Escreva teu nome no pergaminho antes de seguir.', true); return null; }
@@ -219,7 +233,7 @@ const FLAVOR = {
   castelo: 'A única peça que já nasce no reino. Não aceita construção em cima.',
   quartel: 'Usa o porto para atacar, mas com uma taverna ao lado esquece de trabalhar.',
   torre: 'Bloqueia rotas e serve de farol ao porto. Taverna ao lado? Esquece o serviço.',
-  casa: 'Serve ao mercado e lota as comunidades. Mas quem gosta do lar vigiado por uma torre?',
+  casa: 'Lota as comunidades e enche a igreja. Mas quem gosta do lar vigiado por uma torre?',
   praca: 'Liga todas as construções ao redor (montanhas não). Lota mercados e confunde as torres.',
   taverna: 'Preferida dos marujos e militares, odiada pelos religiosos.',
   igreja: 'Odiada por taverneiros. Com praça e taverna, forma o Centro.',

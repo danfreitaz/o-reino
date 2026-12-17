@@ -152,7 +152,7 @@ export function illuminatedO() {
   for (let y = 0; y < 6; y++) for (let x = 0; x < 6; x++) dots += `<circle cx="${36 + x * 25.6 + (y % 2) * 12.8}" cy="${36 + y * 25.6}" r="1.3" fill="#e3c98b" opacity=".35"/>`;
   return `
     <defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".45" stop-color="#c9a45a"/><stop offset="1" stop-color="#8a6a35"/></linearGradient>
-      <radialGradient id="fieldO" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#9b2c22"/><stop offset="1" stop-color="#5a150f"/></radialGradient></defs>
+      <radialGradient id="fieldO" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#1d3f78"/><stop offset="1" stop-color="#081430"/></radialGradient></defs>
     <rect x="6" y="6" width="188" height="188" rx="3" fill="url(#leaf)"/>
     <rect x="14" y="14" width="172" height="172" fill="url(#fieldO)"/>
     <rect x="20" y="20" width="160" height="160" fill="none" stroke="#e3c98b" stroke-width="1" opacity=".55"/>

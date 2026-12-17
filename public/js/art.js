@@ -41,7 +41,7 @@ export function defsMarkup() {
     <stop offset="0" stop-color="#f8f0de"/><stop offset=".7" stop-color="#eadcbd"/><stop offset="1" stop-color="#d8c49c"/>
   </radialGradient>
   <linearGradient id="g-vellum" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#f6eedb"/><stop offset=".55" stop-color="#efe3c8"/><stop offset="1" stop-color="#e3d2ad"/>
+    <stop offset="0" stop-color="#f8eed6"/><stop offset=".45" stop-color="#f2e5c4"/><stop offset="1" stop-color="#e3cf9c"/>
   </linearGradient>
   <radialGradient id="g-land" cx=".35" cy=".3" r=".9">
     <stop offset="0" stop-color="#f3e9d2"/><stop offset="1" stop-color="#e6d7b6"/>

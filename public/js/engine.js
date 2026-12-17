@@ -83,7 +83,7 @@ export const BAG_LIST = Object.entries(PIECES).flatMap(([t, p]) => Array(p.count
 const P = (m, e, s) => [m, e, s];
 const PAIR_TABLE = {
   'fazenda|mercado': P(0, 1, 0), 'fazenda|porto': P(0, 1, 0), 'mercado|porto': P(0, 1, 0),
-  'mercado|rota': P(0, 1, 0), 'casa|mercado': P(0, 1, 0), 'mercado|praca': P(0, 1, 0), 'porto|torre': P(0, 1, 0),
+  'mercado|rota': P(0, 1, 0), 'mercado|praca': P(0, 1, 0), 'porto|torre': P(0, 1, 0),
   'mercado|mercado': P(0, -1, 0), 'porto|taverna': P(0, -1, 0),
   'castelo|torre': P(1, 0, 0), 'castelo|quartel': P(1, 0, 0), 'rota|torre': P(1, 0, 0),
   'casa|torre': P(1, 0, 0), 'porto|quartel': P(1, 0, 0),

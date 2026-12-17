@@ -84,7 +84,7 @@ const PAGES = {
       <p>Gire a rua antes de assentar: <kbd>Q</kbd> <kbd>E</kbd>, a roda do mouse ou o botão direito.</p>
       <div class="mini-hand" id="rh"></div>
       <div class="row"><button class="btn small" id="rl">Girar ⟲</button><button class="btn small" id="rr">Girar ⟳</button><button class="btn small ghost" id="rx">Recomeçar</button></div>
-      <p class="tryit" id="rsay"><b>Tente você:</b> ligue a <b>Casa</b> ao <b>Mercado</b> com o caminho. Casa + Mercado vale +1 Econômico.</p></div></div>`,
+      <p class="tryit" id="rsay"><b>Tente você:</b> ligue a <b>Fazenda</b> ao <b>Mercado</b> com o caminho. Fazenda + Mercado vale +1 Econômico.</p></div></div>`,
   complexos: () => `<h3>Complexos</h3><p class="sub">Três construções que se tocam entre si formam um complexo e ganham +2.</p>
     <div class="two"><div class="demo-board" id="cb"></div>
     <div><table class="pairs"><tr><th>Complexo</th><th>Peças unidas</th><th>Bônus</th></tr>
@@ -134,7 +134,7 @@ const PAGES = {
 };
 const WHY = {
   'fazenda|mercado': 'Fazendas abastecem o mercado.', 'fazenda|porto': 'Fazendas abastecem o porto.', 'mercado|porto': 'O mercado exporta pelo porto.',
-  'mercado|rota': 'O mercado exporta pelas rotas.', 'casa|mercado': 'A casa serve ao mercado.', 'mercado|praca': 'A praça lota o mercado.',
+  'mercado|rota': 'O mercado exporta pelas rotas.', 'mercado|praca': 'A praça lota o mercado.',
   'porto|torre': 'A torre vira farol do comércio.', 'mercado|mercado': 'A concorrência prejudica.', 'porto|taverna': 'Marujos esquecem de trabalhar.',
   'castelo|torre': 'Defesa do castelo.', 'castelo|quartel': 'Defesa do castelo.', 'rota|torre': 'A torre bloqueia a rota.', 'casa|torre': 'A torre vigia o lar.',
   'porto|quartel': 'O quartel usa o porto para atacar.', 'praca|torre': 'Tanta gente confunde a torre.', 'taverna|torre': 'A guarda esquece o serviço.',
@@ -191,7 +191,7 @@ const INIT = {
 // "Tente você": peças reais, regras reais, num tabuleiro de treino
 function tryIt(page, k) {
   const cfg = k === 'r'
-    ? { host: '#rb', hand: ['caminho'], board: { '0,0': { t: 'castelo' }, '-1,-1': { t: 'casa' }, '-1,1': { t: 'mercado' } }, goal: (sc) => sc.pairs.some((p) => p.via === 'rua' && new Set([p.a, p.b]).has('-1,-1') && new Set([p.a, p.b]).has('-1,1')), say: '#rsay', ok: 'A rua liga a Casa ao Mercado: +1 Econômico, mesmo sem serem vizinhos.' }
+    ? { host: '#rb', hand: ['caminho'], board: { '0,0': { t: 'castelo' }, '-1,-1': { t: 'fazenda' }, '-1,1': { t: 'mercado' } }, goal: (sc) => sc.pairs.some((p) => p.via === 'rua' && new Set([p.a, p.b]).has('-1,-1') && new Set([p.a, p.b]).has('-1,1')), say: '#rsay', ok: 'A rua leva a colheita da Fazenda ao Mercado: +1 Econômico, mesmo sem serem vizinhos.' }
     : { host: '#cb', hand: ['igreja', 'quartel'], board: { '0,0': { t: 'castelo' }, '1,0': { t: 'praca' }, '1,1': { t: 'taverna' } }, goal: (sc) => sc.complexes.some((c) => c.type === 'centro'), say: '#csay', ok: 'O Centro está formado: +2 Social, além das conexões de cada peça.' };
   const b = miniBoard(page.querySelector(cfg.host), 40);
   let board, hand, sel = 0, rot = 0, done = false;
@@ -218,7 +218,7 @@ function tryIt(page, k) {
     ctx.AU.sfx('place');
     const say = page.querySelector(cfg.say);
     if (cfg.goal(score)) { done = true; say.classList.add('ok'); say.innerHTML = `<b>Muito bem!</b> ${cfg.ok}`; later(() => ctx.AU.sfx(k === 'c' ? 'complex' : 'gain_economico'), 350); }
-    else { say.classList.remove('ok'); say.innerHTML = `<b>Quase.</b> ${k === 'r' ? 'As pontas do caminho precisam tocar a Casa e o Mercado. Gire antes de assentar.' : 'A igreja precisa tocar a praça e a taverna ao mesmo tempo.'} <button class="btn small ghost" data-again>Tentar de novo</button>`; say.querySelector('[data-again]').onclick = reset; }
+    else { say.classList.remove('ok'); say.innerHTML = `<b>Quase.</b> ${k === 'r' ? 'As pontas do caminho precisam tocar a Fazenda e o Mercado. Gire antes de assentar.' : 'A igreja precisa tocar a praça e a taverna ao mesmo tempo.'} <button class="btn small ghost" data-again>Tentar de novo</button>`; say.querySelector('[data-again]').onclick = reset; }
     paint();
   });
   page.querySelector(k === 'r' ? '#rx' : '#cx').addEventListener('click', reset);
