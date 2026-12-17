@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -52 104 104">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".4" stop-color="#e2b955"/><stop offset=".7" stop-color="#9a6d1e"/><stop offset="1" stop-color="#e8c56a"/></linearGradient>
+<radialGradient id="r" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#d0453a"/><stop offset=".6" stop-color="#9c1f1b"/><stop offset="1" stop-color="#4d0b0a"/></radialGradient></defs>
+<polygon points="50,0 25,43.3 -25,43.3 -50,0 -25,-43.3 25,-43.3" fill="url(#g)"/>
+<polygon points="43,0 21.5,37.2 -21.5,37.2 -43,0 -21.5,-37.2 21.5,-37.2" fill="url(#r)"/>
+<g fill="#f6ead0" stroke="#2a1708" stroke-width="2.6" stroke-linejoin="round">
+<path d="M-26 24 V-2 H-30 V-12 H-26 V-8 H-22 V-12 H-18 V-8 H-14 V-12 H-10 V-2 H-14 V24 Z"/>
+<path d="M14 24 V-2 H10 V-12 H14 V-8 H18 V-12 H22 V-8 H26 V-12 H30 V-2 H26 V24 Z"/>
+<path d="M-12 24 V-20 H-14 V-30 H-9 V-25 H-3 V-30 H3 V-25 H9 V-30 H14 V-20 H12 V24 Z"/></g>
+<path d="M-5 24 V12 Q0 6 5 12 V24 Z" fill="#2a1708"/>
+</svg>

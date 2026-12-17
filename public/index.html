@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Reino</title>
+<meta name="description" content="O Reino: três poderes disputam um só reino. Construa, conecte e governe — sozinho ou com até três jogadores.">
+<meta property="og:title" content="O Reino">
+<meta property="og:description" content="Três poderes. Um só reino. Jogo de tabuleiro medieval no navegador.">
+<meta property="og:image" content="/og.png">
+<meta name="theme-color" content="#1b0f07">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<div id="viewport">
+  <div id="stage">
+    <div class="light" aria-hidden="true"></div>
+    <div class="dust" aria-hidden="true"></div>
+
+    <!-- ===== ENTRADA ===== -->
+    <section id="s-title" class="screen" aria-label="Entrada">
+      <div class="t-banner">
+        <div class="rod"><span></span></div>
+        <div class="banner parch">
+          <div class="illum-title">
+            <svg class="cap-o" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <h1><span class="sr">O </span>Reino</h1>
+          </div>
+          <p class="tagline">Três poderes. Um só reino.</p>
+          <div class="pw-trio" aria-hidden="true"></div>
+          <p class="lede">Erga quartéis, mercados e igrejas nas terras do rei. Cada vizinhança fortalece ou enfraquece um poder — e só o selo que você guarda em segredo diz por qual deles você luta.</p>
+        </div>
+      </div>
+
+      <div class="t-actions">
+        <label class="name-scroll">
+          <span class="lbl">Teu nome, viajante</span>
+          <input id="in-name" maxlength="18" autocomplete="nickname" spellcheck="false" placeholder="Escreva aqui…">
+          <span class="quill" aria-hidden="true"></span>
+        </label>
+        <div class="t-btns">
+          <button class="btn prime big" id="b-solo"><span class="b-ico ico-crown"></span>Governar sozinho</button>
+          <button class="btn big" id="b-create"><span class="b-ico ico-table"></span>Convocar conselho</button>
+          <div class="code-join">
+            <span class="lbl">Entrar por código</span>
+            <div class="code-boxes" id="code-boxes">
+              <input inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><input inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+            </div>
+            <button class="btn" id="b-join">Entrar</button>
+          </div>
+          <button class="btn ghost" id="b-howto"><span class="b-ico ico-book"></span>Como se joga</button>
+        </div>
+      </div>
+
+      <div class="t-map" aria-hidden="true"><div class="t-map-in" id="demo-map"></div><div class="t-map-cap">O reino se constrói sozinho enquanto você decide…</div></div>
+
+      <aside class="noticeboard" aria-label="Salões abertos">
+        <div class="nb-head"><h2>Salões abertos</h2><span class="live"><i></i> ao vivo</span></div>
+        <div class="nb-list" id="room-list"></div>
+      </aside>
+    </section>
+
+    <!-- ===== SALA ===== -->
+    <section id="s-room" class="screen" aria-label="Salão do conselho">
+      <aside class="r-left">
+        <div class="plaque">
+          <span class="lbl">Código do salão</span>
+          <div class="code-digits" id="r-code">0000</div>
+          <div class="row">
+            <button class="btn small" id="b-copy-code">Copiar código</button>
+            <button class="btn small" id="b-copy-link">Copiar convite</button>
+          </div>
+        </div>
+        <div class="parch card privacy">
+          <div class="door" id="r-door" aria-hidden="true"></div>
+          <div>
+            <h3 id="r-priv-title">Salão público</h3>
+            <p id="r-priv-desc">Aparece no quadro de salões abertos.</p>
+            <div class="row">
+              <button class="btn small" id="b-priv">Tornar privado</button>
+              <button class="btn small ghost" id="b-recode" title="Gera outro código e invalida o atual">Novo código</button>
+            </div>
+          </div>
+        </div>
+        <div class="parch card hint" id="r-hint"></div>
+        <button class="btn ghost" id="b-leave-room"><span class="b-ico ico-door"></span>Deixar o salão</button>
+      </aside>
+
+      <div class="r-hall">
+        <h2 class="hall-title">O Conselho do Rei</h2>
+        <div class="hall" id="r-hall"></div>
+        <div class="r-cta">
+          <button class="btn" id="b-ready">Estou pronto</button>
+          <button class="btn prime big" id="b-start">Iniciar o conselho</button>
+        </div>
+      </div>
+
+      <aside class="r-right parch scroll-cfg">
+        <h3>Leis da mesa</h3>
+        <div class="presets" id="r-presets"></div>
+        <div class="cfg" id="r-cfg"></div>
+      </aside>
+    </section>
+
+    <!-- ===== PARTIDA ===== -->
+    <section id="s-game" class="screen" aria-label="Partida">
+      <aside class="g-left">
+        <div class="g-logo"><span>O Reino</span></div>
+        <div class="parch card seal-card" id="g-seal"></div>
+        <div class="powers" id="g-powers"></div>
+        <div class="players" id="g-players"></div>
+      </aside>
+
+      <div class="g-board" id="g-board"></div>
+
+      <aside class="g-right">
+        <div class="turn-banner" id="g-turn"></div>
+        <div class="tray wood" id="g-tray">
+          <div class="tray-head"><span>Tua mão</span><span class="keys">1–4 escolhe · Q/E gira · Esc solta</span></div>
+          <div class="hand" id="g-hand"></div>
+          <div class="rot-ctl" id="g-rot"><button class="btn icon" id="b-rot-l" aria-label="Girar para a esquerda">⟲</button><span>Girar rua</span><button class="btn icon" id="b-rot-r" aria-label="Girar para a direita">⟳</button></div>
+        </div>
+        <div class="parch card info" id="g-info"></div>
+        <div class="bag-chron">
+          <div class="bag" id="g-bag"></div>
+          <div class="parch chronicle" id="g-chron"><h4>Crônica</h4><ol id="g-log"></ol></div>
+        </div>
+        <div class="g-tools">
+          <button class="btn small" id="b-g-howto"><span class="b-ico ico-book"></span>Regras</button>
+          <button class="btn small" id="b-links" aria-pressed="true">Conexões</button>
+          <button class="btn small ghost" id="b-g-leave"><span class="b-ico ico-door"></span>Sair</button>
+        </div>
+      </aside>
+      <div class="porto-final" id="g-porto" hidden>
+        <p>Os terrenos acabaram. Você guarda o <b>porto</b>: construí-lo no mar é a última jogada do reino.</p>
+        <button class="btn" id="b-pass">Encerrar sem o porto</button>
+      </div>
+    </section>
+
+    <!-- ===== RESULTADO ===== -->
+    <section id="result" class="overlay" hidden aria-live="polite"></section>
+
+    <!-- ===== COMO JOGAR ===== -->
+    <section id="howto" class="overlay" hidden aria-label="Como se joga"></section>
+
+    <!-- ===== Menestrel (rádio) ===== -->
+    <div class="minstrel" id="minstrel">
+      <button class="m-toggle" id="m-toggle" aria-label="Menestrel: música e sons"><span class="lute" aria-hidden="true"></span></button>
+      <div class="m-panel parch" id="m-panel" hidden>
+        <div class="m-track"><span class="m-state" id="m-state">pronta para tocar</span><b id="m-name">—</b></div>
+        <div class="row m-ctl">
+          <button class="btn icon" id="m-prev" aria-label="Música anterior">⏮</button>
+          <button class="btn icon" id="m-play" aria-label="Tocar ou pausar">⏯</button>
+          <button class="btn icon" id="m-next" aria-label="Próxima música">⏭</button>
+        </div>
+        <label class="m-vol">Música <input type="range" id="m-vol" min="0" max="100"></label>
+        <label class="m-vol">Efeitos <input type="range" id="m-sfx" min="0" max="100"></label>
+        <button class="btn small ghost" id="m-mute">Silenciar tudo</button>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="fx" aria-hidden="true"></div>
+    <div id="drag-ghost" aria-hidden="true"></div>
+  </div>
+</div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
