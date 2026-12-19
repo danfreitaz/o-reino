@@ -689,6 +689,59 @@ async function tally() {
 
 const pl = (n) => `${n} ponto${Math.abs(n) === 1 ? '' : 's'}`;
 const RANKS = [[0, 'Escudeiro'], [4, 'Cavaleiro'], [7, 'Barão'], [10, 'Conde'], [13, 'Duque'], [16, 'Rei']];
+
+// ---- Pódio e feitos da partida ----
+const ROMAN = ['', 'I', 'II', 'III'];
+const FEAT_ICON = {
+  obras: '<path d="M-14 16 4-2M-2-14l14 14-6 6-14-14zM-2-14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>',
+  golpes: '<path d="M14-16 4-6l-14 14 4 4L8-2l10-10zM-12 4l8 8M-16 10l6 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>',
+  favores: '<path d="M-14-4h28v18h-28zM-16-10h32v6h-32zM0-10v24M0-10c-4-10-14-8-10-1M0-10c4-10 14-8 10-1" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  melhor: '<path d="M0-17 5-5 18-4 8 4 11 17 0 10-11 17-8 4-18-4-5-5z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>',
+};
+const fIcon = (k) => `<svg class="f-ico" viewBox="-22 -22 44 44" aria-hidden="true">${FEAT_ICON[k]}</svg>`;
+const sgn = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + -n : '0');
+const joinNames = (ids, v) => ids.map((i) => `<b>${esc(v.players[i].name)}</b>`).join(' e ');
+function podiumHTML(v, res) {
+  const pl = E.placings(res.pts);
+  const places = [...new Set(pl)].sort((x, y) => x - y);
+  const order = [places[1], places[0], places[2]].filter((x) => x !== undefined);
+  let k = 0;
+  const steps = order.map((place) => {
+    const ids = pl.map((x, i) => (x === place ? i : -1)).filter((i) => i >= 0);
+    const ppl = ids.map((i) => { const p = v.players[i]; const dl = 1 + (k++) * 0.45;
+      return `<div class="res-p pod-p${place === 1 ? ' winner' : ''}"><span style="--dl:${dl}s;display:block">${SC.sealSVG(p.power, { cracked: true, size: 92 })}</span>
+        <h4>${esc(p.name)}</h4><div class="pw" style="color:${ART.POWER_COLORS[p.power]}">${E.POWER_NAMES[p.power]}</div><div class="pts">${res.pts[i]}</div></div>`; }).join('');
+    return `<div class="step p${place}"><div class="ppl">${ppl}</div><div class="block"><span>${ROMAN[place]}</span>${ids.length > 1 ? '<em>empate</em>' : ''}</div></div>`;
+  }).join('');
+  return `<div class="podium">${steps}</div>`;
+}
+function featsHTML(v, res) {
+  const st = E.matchStats(v.log, v.players);
+  const pl = E.placings(res.pts);
+  const ids = v.players.map((_, i) => i).sort((x, y) => pl[x] - pl[y]);
+  const rows = ids.map((i) => { const p = v.players[i], s = st[i];
+    return `<tr><td class="who"><i style="background:${ART.POWER_COLORS[p.power]}"></i>${esc(p.name)}</td><td class="up">${sgn(s.obras)}</td><td class="down">${s.golpes ? '−' + s.golpes : '0'}</td><td class="gift">${s.favores ? '+' + s.favores : '0'}</td></tr>`; }).join('');
+  const top = (key) => { const mx = Math.max(...st.map((s) => s[key])); return mx > 0 ? { mx, ids: st.map((s, i) => (s[key] === mx ? i : -1)).filter((i) => i >= 0) } : null; };
+  const ob = top('obras'), go = top('golpes'), fa = top('favores');
+  let best = null; st.forEach((s, i) => { if (s.melhor && (!best || s.melhor.val > best.m.val)) best = { i, m: s.melhor }; });
+  const hon = [];
+  hon.push(ob ? `<li>${fIcon('obras')}<span><b class="t">Mestre de Obras</b>${joinNames(ob.ids, v)} ergueu ${ob.mx} ponto${ob.mx > 1 ? 's' : ''} para si com peças do próprio poder.</span></li>`
+    : `<li>${fIcon('obras')}<span><b class="t">Mestre de Obras</b>Ninguém lucrou com as próprias peças.</span></li>`);
+  hon.push(go ? `<li>${fIcon('golpes')}<span><b class="t">Sabotador</b>${joinNames(go.ids, v)} tirou ${go.mx} ponto${go.mx > 1 ? 's' : ''} dos rivais usando peças alheias.</span></li>`
+    : `<li>${fIcon('golpes')}<span><b class="t">Sabotador</b>Ninguém usou peças alheias contra os rivais.</span></li>`);
+  if (fa) hon.push(`<li>${fIcon('favores')}<span><b class="t">Benfeitor sem querer</b>${joinNames(fa.ids, v)} deu ${fa.mx} ponto${fa.mx > 1 ? 's' : ''} de presente aos rivais.</span></li>`);
+  if (best) { const p = v.players[best.i], m = best.m; const parts = [];
+    if (m.own) parts.push(`${sgn(m.own)} ${E.POWER_NAMES[p.power]}`); if (m.harm) parts.push(`−${m.harm} aos rivais`);
+    hon.push(`<li>${fIcon('melhor')}<span><b class="t">Lance da partida</b><b>${esc(p.name)}</b>, com ${E.PIECES[m.piece].name === 'Praça' ? 'a' : 'um' + (['casa', 'torre', 'taverna', 'igreja', 'fazenda', 'praca'].includes(m.piece) ? 'a' : '')} ${E.PIECES[m.piece].name}: ${parts.join(' e ')}.</span></li>`); }
+  return `<div class="feats"><h3>Feitos da partida</h3>
+    <table><thead><tr><th></th><th title="Pontos para si com peças do próprio poder">${fIcon('obras')}Obras próprias</th><th title="Pontos tirados dos rivais com peças de outros poderes">${fIcon('golpes')}Golpes com peças alheias</th><th title="Pontos dados aos rivais">${fIcon('favores')}Favores aos rivais</th></tr></thead><tbody>${rows}</tbody></table>
+    <ul class="honors">${hon.join('')}</ul><p class="f-note">Estimado pela variação dos pontos no momento de cada jogada.</p></div>`;
+}
+function soloFeats(v) {
+  const s = E.matchStats(v.log, v.players)[0];
+  const best = s.melhor ? ` · Melhor lance: ${E.PIECES[s.melhor.piece].name}, ${sgn(s.melhor.own)}` : '';
+  return `<p class="solo-feats">Com peças do teu poder: <b>${sgn(s.obras)}</b> · Com peças alheias: <b>${sgn(s.alheias)}</b>${best}</p>`;
+}
 function showResult() {
   const v = G.view, res = v.result, el = $('#result');
   const meI = me(), myP = v.players[meI];
@@ -702,23 +755,21 @@ function showResult() {
     head = `<h2 class="win">${rank}</h2>`;
     verdict = `O poder ${E.POWER_NAMES[myP.power]} somou <b>${pl(pts)}</b> no reino.`;
     body = `<div class="res-players"><div class="res-p winner">${SC.sealSVG(myP.power, { size: 130 })}<h4>${esc(myP.name)}</h4><div class="pts" style="color:${ART.POWER_COLORS[myP.power]}">${pts}</div></div></div>
-      <p class="record ${isRec ? 'new' : ''}">${isRec ? (rec === -99 ? 'Primeiro recorde registrado neste poder!' : `Novo recorde! O anterior era ${rec}.`) : `Teu recorde no poder ${E.POWER_NAMES[myP.power]}: ${rec}.`}</p>`;
+      ${soloFeats(v)}<p class="record ${isRec ? 'new' : ''}">${isRec ? (rec === -99 ? 'Primeiro recorde registrado neste poder!' : `Novo recorde! O anterior era ${rec}.`) : `Teu recorde no poder ${E.POWER_NAMES[myP.power]}: ${rec}.`}</p>`;
     snd = pts >= 10 ? 'victory' : 'tie';
   } else {
     const iWon = res.winners.includes(meI);
     const names = res.winners.map((i) => `<b>${esc(v.players[i].name)}</b>`).join(' e ');
     if (res.tie) { head = `<h2>Empate no trono</h2>`; verdict = `${names} dividem o reino, com ${pl(res.pts[res.winners[0]])} cada.`; snd = 'tie'; }
     else { const w = v.players[res.winners[0]]; head = `<h2 class="win">${iWon ? 'O reino é teu!' : `${esc(w.name)} governa`}</h2>`; verdict = `O poder <b style="color:${ART.POWER_COLORS[w.power]}">${E.POWER_NAMES[w.power]}</b> prevaleceu com ${pl(res.pts[res.winners[0]])}.`; snd = iWon ? 'victory' : 'defeat'; }
-    body = `<div class="res-players">${v.players.map((p, i) => `<div class="res-p${res.winners.includes(i) ? ' winner' : ''}">
-      <span style="--dl:${1 + i * 0.5}s;display:block">${SC.sealSVG(p.power, { cracked: true, size: 130 })}</span>
-      <h4>${esc(p.name)}</h4><div class="pw" style="color:${ART.POWER_COLORS[p.power]}">${E.POWER_NAMES[p.power]}</div><div class="pts">${res.pts[i]}</div></div>`).join('')}</div>`;
+    body = podiumHTML(v, res) + featsHTML(v, res);
     v.players.forEach((_, i) => setTimeout(() => AU.sfx('crack'), 1000 + i * 500 + 450));
   }
   const tallyRow = `<div class="res-tally">${E.POWERS.map((p, i) => `<div class="tal ${p}"><span class="disc">${SC.POW_ICON(p, 26)}</span><span class="nm">${E.POWER_NAMES[p]}</span><b class="val">${res.totals[i]}</b></div>`).join('')}</div>`;
   const btns = G.mode === 'solo'
     ? `<button class="btn prime big" id="r-again">Governar de novo</button><button class="btn" id="r-board">Ver o mapa</button><button class="btn ghost" id="r-home">Voltar à entrada</button>`
     : `<button class="btn prime big" id="r-again">Revanche no mesmo salão</button><button class="btn" id="r-board">Ver o mapa</button><button class="btn ghost" id="r-home">Deixar o salão</button>`;
-  el.innerHTML = `<div class="proclaim parch"><div class="kicker">PROCLAMAÇÃO REAL</div>${head}<p class="verdict">${verdict}</p>${body}${tallyRow}<div class="res-btns">${btns}</div></div>`;
+  el.innerHTML = `<div class="proclaim parch${v.players.length > 1 ? ' wide' : ''}"><div class="kicker">PROCLAMAÇÃO REAL</div>${head}<p class="verdict">${verdict}</p>${v.players.length > 1 ? `<div class="res-grid">${body}</div>` : body}${tallyRow}<div class="res-btns">${btns}</div></div>`;
   el.hidden = false;
   AU.sfx('unroll');
   setTimeout(() => AU.sfx(snd), 500);

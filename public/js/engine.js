@@ -332,3 +332,31 @@ export function simulate(board, piece, cell, rot, rules) {
   const b = { ...board, [cell]: isRoad(piece) ? { t: piece, rot } : { t: piece } };
   return score(b, rules);
 }
+
+// Feitos da partida, a partir do registro de jogadas (cada jogada guarda a variação de pontos dos três poderes).
+// obras: o que o jogador somou para o próprio poder com peças do próprio poder.
+// golpes: o que tirou dos rivais usando peças de outros poderes. golpesTotal: tudo o que tirou dos rivais.
+// favores: o que deu aos rivais sem querer. melhor: a jogada de maior saldo (ganho próprio + dano aos rivais).
+export function matchStats(log, players) {
+  const pw = players.map((p) => POWERS.indexOf(p.power));
+  const st = players.map(() => ({ obras: 0, alheias: 0, golpes: 0, golpesTotal: 0, favores: 0, jogadas: 0, melhor: null }));
+  for (const m of log) {
+    if (m.pass || !m.delta || !st[m.p]) continue;
+    const me = pw[m.p], s = st[m.p], pp = PIECES[m.piece]?.power ?? null;
+    const own = m.delta[me];
+    let harm = 0, help = 0;
+    pw.forEach((r, i) => { if (i === m.p || r === me) return; harm += Math.max(0, -m.delta[r]); help += Math.max(0, m.delta[r]); });
+    s.jogadas++;
+    if (pp && POWERS.indexOf(pp) === me) s.obras += own; else s.alheias += own;
+    if (pp && POWERS.indexOf(pp) !== me) s.golpes += harm;
+    s.golpesTotal += harm; s.favores += help;
+    const val = own + harm;
+    if (val > 0 && (!s.melhor || val > s.melhor.val)) s.melhor = { val, own, harm, piece: m.piece, n: m.n };
+  }
+  return st;
+}
+
+// Colocações com empate (1, 1, 3...)
+export function placings(pts) {
+  return pts.map((v) => 1 + pts.filter((w) => w > v).length);
+}
