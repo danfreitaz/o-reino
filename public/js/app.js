@@ -231,7 +231,7 @@ document.addEventListener('visibilitychange', () => { if (current === 's-title')
 // ================= TABULEIRO (componente) =================
 const FLAVOR = {
   castelo: 'A única peça que já nasce no reino. Não aceita construção em cima.',
-  quartel: 'Usa o porto para atacar, mas com uma taverna ao lado esquece de trabalhar.',
+  quartel: 'Defende o castelo e usa o porto para atacar. Com torre e porto, forma a Marinha.',
   torre: 'Bloqueia rotas e serve de farol ao porto. Taverna ao lado? Esquece o serviço.',
   casa: 'Lota as comunidades e enche a igreja. Mas quem gosta do lar vigiado por uma torre?',
   praca: 'Liga todas as construções ao redor (montanhas não). Lota mercados e confunde as torres.',

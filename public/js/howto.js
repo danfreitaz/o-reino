@@ -130,7 +130,7 @@ const PAGES = {
       <li>A praça liga até seis vizinhas: um mercado ao lado dela pode render vários pontos de uma vez.</li>
       <li>Rotas são valiosas para mercados e torres. Elas ficam nos cantos de cima do mapa.</li>
       <li>Guardar o porto pode dar a última palavra do reino — se for o próximo a jogar quando os terrenos acabarem.</li>
-      <li>Tavernas atrapalham militares, igrejas e marujos. Coloque-as onde mais doer aos rivais.</li></ul>`,
+      <li>Tavernas atrapalham torres, igrejas e marujos. Coloque-as onde mais doer aos rivais.</li></ul>`,
 };
 const WHY = {
   'fazenda|mercado': 'Fazendas abastecem o mercado.', 'fazenda|porto': 'Fazendas abastecem o porto.', 'mercado|porto': 'O mercado exporta pelo porto.',
@@ -138,7 +138,7 @@ const WHY = {
   'porto|torre': 'A torre vira farol do comércio.', 'mercado|mercado': 'A concorrência prejudica.', 'porto|taverna': 'Marujos esquecem de trabalhar.',
   'castelo|torre': 'Defesa do castelo.', 'castelo|quartel': 'Defesa do castelo.', 'rota|torre': 'A torre bloqueia a rota.', 'casa|torre': 'A torre vigia o lar.',
   'porto|quartel': 'O quartel usa o porto para atacar.', 'praca|torre': 'Tanta gente confunde a torre.', 'taverna|torre': 'A guarda esquece o serviço.',
-  'quartel|taverna': 'Soldados esquecem de treinar.', 'casa|praca': 'Comunidade cheia.', 'casa|igreja': 'Fiéis por perto.', 'casa|taverna': 'Vizinhos se encontram.',
+  'casa|praca': 'Comunidade cheia.', 'casa|igreja': 'Fiéis por perto.', 'casa|taverna': 'Vizinhos se encontram.',
   'praca|taverna': 'Festa na praça.', 'igreja|praca': 'Procissões na praça.', 'igreja|taverna': 'Religiosos odeiam a taverna.',
 };
 

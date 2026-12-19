@@ -87,7 +87,7 @@ const PAIR_TABLE = {
   'mercado|mercado': P(0, -1, 0), 'porto|taverna': P(0, -1, 0),
   'castelo|torre': P(1, 0, 0), 'castelo|quartel': P(1, 0, 0), 'rota|torre': P(1, 0, 0),
   'casa|torre': P(1, 0, 0), 'porto|quartel': P(1, 0, 0),
-  'praca|torre': P(-1, 0, 0), 'taverna|torre': P(-1, 0, 0), 'quartel|taverna': P(-1, 0, 0),
+  'praca|torre': P(-1, 0, 0), 'taverna|torre': P(-1, 0, 0),
   'casa|praca': P(0, 0, 1), 'casa|igreja': P(0, 0, 1), 'casa|taverna': P(0, 0, 1),
   'praca|taverna': P(0, 0, 1), 'igreja|praca': P(0, 0, 1),
   'igreja|taverna': P(0, 0, -1),
