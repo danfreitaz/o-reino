@@ -161,6 +161,20 @@ export function illuminatedO() {
     <path d="M100 82 C104 92 108 96 118 100 C108 104 104 108 100 118 C96 108 92 104 82 100 C92 96 96 92 100 82 Z" fill="url(#leaf)"/>`;
 }
 
+// Capitular iluminada de uma letra (data do Reino do Dia), com ramagem nas margens
+export function illuminatedLetter(ch) {
+  return `<svg class="capitular" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="il-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".45" stop-color="#c9a45a"/><stop offset="1" stop-color="#8a6a35"/></linearGradient>
+      <radialGradient id="il-field" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#a8392d"/><stop offset="1" stop-color="#4d120d"/></radialGradient></defs>
+    <rect x="2" y="2" width="96" height="96" rx="2" fill="url(#il-leaf)"/><rect x="8" y="8" width="84" height="84" fill="url(#il-field)"/>
+    <g fill="none" stroke="#e9c76d" stroke-width="1.6" opacity=".75" stroke-linecap="round">
+      <path d="M13 87 Q10 60 20 46 Q28 34 16 28 Q10 22 17 15 Q25 13 25 21"/><path d="M87 13 Q90 40 80 54 Q72 66 84 72 Q90 78 83 85 Q75 87 75 79"/>
+      <path d="M20 46 q8 -2 9 5 M80 54 q-8 2 -9 -5 M14 70 q8 -4 10 3 M86 30 q-8 4 -10 -3"/></g>
+    <g fill="#8fb0e6"><circle cx="29" cy="52" r="2.6"/><circle cx="71" cy="48" r="2.6"/><circle cx="24" cy="74" r="2.2"/><circle cx="76" cy="26" r="2.2"/></g>
+    <text x="50" y="73" text-anchor="middle" font-family="Cinzel Decorative, Cinzel, serif" font-weight="900" font-size="64" fill="#2a0906" transform="translate(1.6 2)" opacity=".7">${ch}</text>
+    <text x="50" y="73" text-anchor="middle" font-family="Cinzel Decorative, Cinzel, serif" font-weight="900" font-size="64" fill="url(#il-leaf)">${ch}</text></svg>`;
+}
+
 // Ilustração do quadro vazio
 export function emptyBoardArt() {
   return `<svg viewBox="0 0 150 120" aria-hidden="true">
