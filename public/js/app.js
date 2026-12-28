@@ -40,6 +40,7 @@ function show(id) {
   $$('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
   current = id;
   $('#minstrel').classList.toggle('in-game', id === 's-game');
+  $('.day-phone').hidden = id !== 's-title'; // vive fora do palco: não some junto com a tela
   if (id === 's-title') { paintDayEntry(); lobbyConnect(); demo.start(); } else { lobbyClose(); demo.stop(); }
   AU.sfx('paper');
 }
