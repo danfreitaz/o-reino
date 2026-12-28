@@ -261,8 +261,10 @@ function play(action) {
   if (!last.pass) {
     const { score } = D.view.render(g.board, { last: last.cell, quiet: true, rules: g.rules });
     const [x, y] = where(last.cell);
-    setTimeout(() => { AU.sfx('place'); dust(last.cell, 10); }, reduced ? 0 : 250);
+    const run = D.run;
+    setTimeout(() => { if (run !== D.run) return; AU.sfx('place'); dust(last.cell, 10); }, reduced ? 0 : 250); // o Rei pode ter saído nesse meio-tempo
     last.delta.forEach((d, i) => { if (d) setTimeout(() => {
+      if (run !== D.run) return;
       const f = document.createElement('div'); f.className = `floater ${E.POWERS[i]}${d < 0 ? ' neg' : ''}`; f.innerHTML = `${SC.POW_ICON(E.POWERS[i], 24)}${sgn(d)}`;
       f.style.left = `${x + (i - 1) * 40}px`; f.style.top = `${y - 16}px`; $('.d-fx')?.appendChild(f); setTimeout(() => f.remove(), 1400);
       AU.sfx(d > 0 ? `gain_${E.POWERS[i]}` : 'loss');
