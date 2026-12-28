@@ -40,7 +40,7 @@ function show(id) {
   $$('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
   current = id;
   $('#minstrel').classList.toggle('in-game', id === 's-game');
-  if (id === 's-title') { lobbyConnect(); demo.start(); } else { lobbyClose(); demo.stop(); }
+  if (id === 's-title') { paintDayEntry(); lobbyConnect(); demo.start(); } else { lobbyClose(); demo.stop(); }
   AU.sfx('paper');
 }
 function ask(title, text, buttons) {
@@ -226,7 +226,7 @@ const demo = (() => {
     stop() { clearTimeout(timer); timer = null; },
   };
 })();
-document.addEventListener('visibilitychange', () => { if (current === 's-title') document.hidden ? demo.stop() : demo.start(); });
+document.addEventListener('visibilitychange', () => { if (current === 's-title') { if (document.hidden) demo.stop(); else { paintDayEntry(); demo.start(); } } });
 
 // ================= TABULEIRO (componente) =================
 const FLAVOR = {
@@ -825,6 +825,25 @@ function startSolo(power, rules) {
   show('s-game');
   applyView(E.viewFor(G.local, 0));
 }
+// ================= REINO DO DIA (carregado sob demanda) =================
+// A tela vive fora do palco fixo, em dia.js, porque tem layout próprio para celular em pé.
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+function paintDayEntry() {
+  const key = E.dayKey(), [, m, d] = key.split('-').map(Number), mes = MESES[m - 1];
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(`reino.dia.${key}`)); } catch { /* sem registro */ }
+  const st = saved?.result ? `Hoje: ${saved.result.total}, ${E.dayRank(saved.result.total)}` : saved?.moves?.length ? 'Teu reino de hoje está pela metade' : 'O mesmo reino para todos. Governe melhor que os parentes.';
+  const cta = saved?.result ? 'Ver' : saved?.moves?.length ? 'Continuar' : 'Jogar';
+  $$('.day-entry').forEach((b) => { b.innerHTML = `${SC.illuminatedLetter(mes[0].toUpperCase())}<span class="de-txt"><b>Reino do Dia</b><i>${d} de ${mes}</i><span>${st}</span></span><span class="de-go">${cta}</span>`; });
+}
+$$('.day-entry').forEach((b) => b.addEventListener('click', openDay));
+async function openDay() {
+  let m;
+  try { m = await import('./dia.js'); } catch { toast('O escriba não achou o reino de hoje. Tente de novo.', true); if (!current) show('s-title'); return; }
+  history.replaceState(null, '', '/?dia');
+  show('s-dia');
+  m.open({ makeBoardView, onLeave: () => { history.replaceState(null, '', '/'); show('s-title'); } });
+}
 function leaveToTitle() {
   if (roomWs) { if (roomWs.readyState === 1) roomWs.send(JSON.stringify({ t: 'leave' })); closeRoom(); }
   G.mode = null; G.view = null; $('#result').hidden = true; $('#b-reopen')?.remove(); $('.badge')?.remove();
@@ -985,6 +1004,7 @@ async function openHowto() {
 
 // ================= INÍCIO =================
 (function boot() {
+  if (new URLSearchParams(location.search).has('dia')) { openDay(); return; }
   const veil = document.createElement('div'); veil.className = 'intro-veil';
   veil.innerHTML = SC.sealSVG(null, { size: 220 });
   stage.appendChild(veil); setTimeout(() => veil.remove(), 2400);

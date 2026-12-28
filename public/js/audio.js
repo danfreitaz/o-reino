@@ -375,6 +375,16 @@ const SFX = {
     nburst(t + 0.012, { f: 2400, q: 2, dur: 0.05, vol: 0.12 });
     nburst(t + 0.05, { type: 'highpass', f: 3000, dur: 0.25, vol: 0.025, rev: 0.3 });
   },
+  // Reino do Dia: baque pesado das peças da saída
+  thud() {
+    const t = ctx.currentTime, k = variant('thud', 3);
+    tone(t, 96 - k * 7, { dur: 0.5, vol: 0.55, f2: 38, rev: 0.25 });
+    nburst(t, { type: 'lowpass', f: 420 + k * 50, dur: 0.22, vol: 0.42, rev: 0.25 });
+    nburst(t + 0.01, { f: 1500, q: 1.5, dur: 0.05, vol: 0.14 });
+    nburst(t + 0.08, { type: 'highpass', f: 2600, dur: 0.45, vol: 0.03, rev: 0.4 });
+  },
+  // Reino do Dia: o fio de ouro muda de selo
+  thread() { const t = ctx.currentTime; [2794, 3520, 4186].forEach((f, i) => tone(t + i * 0.055, f * (0.99 + Math.random() * 0.02), { dur: 0.28, vol: 0.028, rev: 0.4 })); },
   draw() { const t = ctx.currentTime; nburst(t, { type: 'bandpass', f: 600, q: 0.8, dur: 0.22, vol: 0.1, f2: 2000 }); nburst(t + 0.12, { f: 1500, q: 3, dur: 0.05, vol: 0.1 }); },
   // pontos por poder
   gain_militar() { const t = ctx.currentTime; nburst(t, { type: 'highpass', f: 2500, dur: 0.35, vol: 0.12, f2: 7000, rev: 0.3 }); tone(t, 1318, { type: 'triangle', dur: 0.5, vol: 0.05, rev: 0.4 }); tone(t + 0.02, 1975, { dur: 0.4, vol: 0.03, rev: 0.4 }); },

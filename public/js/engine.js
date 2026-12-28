@@ -218,15 +218,22 @@ export function shuffle(arr, rand) {
 }
 
 // ---------- Partida ----------
-// players: [{id, name, bot?}]; powers: lista opcional de poderes já definidos (solo)
-export function newGame({ players, seed, rules = {}, powers }) {
+// players: [{id, name, bot?}]; powers: lista opcional de poderes já definidos (solo).
+// Um poder null significa que o jogador governa pelos três (Reino do Dia).
+// opening: terrenos que já começam ocupados pelas primeiras peças do saco. O porto não entra na saída: fica na fila.
+export function newGame({ players, seed, rules = {}, powers, opening = [] }) {
   const rand = rng(seed);
   const R = { ...DEFAULT_RULES, ...rules };
   const pw = powers || shuffle(POWERS, rand).slice(0, players.length);
   const bag = shuffle(BAG_LIST, rand);
+  const board = { '0,0': { t: 'castelo' } };
+  for (const cell of opening) {
+    const [t] = bag.splice(bag.findIndex((x) => x !== 'porto'), 1);
+    board[cell] = isRoad(t) ? { t, rot: 0 } : { t };
+  }
   const ps = players.map((p, i) => ({ ...p, power: pw[i], hand: bag.splice(0, R.handSize) }));
   return {
-    rules: R, players: ps, bag, board: { '0,0': { t: 'castelo' } },
+    rules: R, players: ps, bag, board,
     turn: 0, phase: 'play', log: [], moveNo: 0, last: null, result: null,
   };
 }
@@ -298,7 +305,7 @@ function advance(g) {
 export function finish(g) {
   g.phase = 'over';
   const s = score(g.board, g.rules);
-  const pts = g.players.map((p) => s.totals[POWERS.indexOf(p.power)]);
+  const pts = g.players.map((p) => (p.power ? s.totals[POWERS.indexOf(p.power)] : dayTotal(s.totals)));
   const best = Math.max(...pts);
   const winners = g.players.map((_, i) => i).filter((i) => pts[i] === best);
   g.result = { totals: s.totals, pts, winners, tie: winners.length > 1 && g.players.length > 1 };
@@ -360,3 +367,27 @@ export function matchStats(log, players) {
 export function placings(pts) {
   return pts.map((v) => 1 + pts.filter((w) => w > v).length);
 }
+
+// ---------- Reino do Dia ----------
+// A data gera a ordem das 23 peças. Mudar rng, shuffle ou BAG_LIST muda todos os dias: se for preciso, suba DAY_VERSION.
+export const DAY_VERSION = 1;
+export const OPENING_CELLS = ['-1,-1', '1,1', '-1,2'];
+export const DAY_RANKS = [[-Infinity, 'Escudeiro'], [20, 'Cavaleiro'], [24, 'Barão'], [28, 'Conde'], [31, 'Duque'], [34, 'Rei']];
+
+// 'AAAA-MM-DD' no fuso do reino, e não no do aparelho
+export function dayKey(date = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bahia', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(date).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+export function daySeed(key) {
+  let h = 0x811c9dc5;
+  for (const c of `reino-do-dia/${DAY_VERSION}/${key}`) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193);
+  return h >>> 0;
+}
+export function newDayGame(key) {
+  return newGame({ players: [{ id: 'dia', name: 'Rei' }], seed: daySeed(key), powers: [null], opening: OPENING_CELLS });
+}
+// O poder mais fraco conta três vezes: uma na soma e duas no bônus
+export const dayTotal = (totals) => totals.reduce((a, b) => a + b, 0) + 2 * Math.min(...totals);
+export const dayRank = (total) => DAY_RANKS.filter(([n]) => total >= n).pop()[1];
